@@ -1,1 +1,1 @@
-# krnl rebrand open source
+#KRNL Remake, with Sirhurt API, Monaco and many features to come.
