@@ -39,7 +39,6 @@ namespace Sexploit_Y
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.listbox1 = new System.Windows.Forms.TreeView();
-            this.ExecuteBox = new FastColoredTextBoxNS.FastColoredTextBox();
             this.menuStrip2 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.injectToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -58,10 +57,12 @@ namespace Sexploit_Y
             this.Savebtn = new ns1.BunifuFlatButton();
             this.Injectbtn = new ns1.BunifuFlatButton();
             this.OptionsBtn = new ns1.BunifuFlatButton();
+            this.editor = new Microsoft.Web.WebView2.WinForms.WebView2();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ExecuteBox)).BeginInit();
             this.menuStrip2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.editor)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
@@ -69,9 +70,9 @@ namespace Sexploit_Y
             this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(33)))), ((int)(((byte)(33)))));
-            this.panel2.Location = new System.Drawing.Point(249, 32);
+            this.panel2.Location = new System.Drawing.Point(282, 32);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(443, 25);
+            this.panel2.Size = new System.Drawing.Size(410, 25);
             this.panel2.TabIndex = 27;
             // 
             // panel3
@@ -172,53 +173,6 @@ namespace Sexploit_Y
             this.listbox1.TabIndex = 25;
             this.listbox1.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.listbox1_SelectedIndexChanged);
             // 
-            // ExecuteBox
-            // 
-            this.ExecuteBox.AutoCompleteBracketsList = new char[] {
-        '(',
-        ')',
-        '{',
-        '}',
-        '[',
-        ']',
-        '\"',
-        '\"',
-        '\'',
-        '\''};
-            this.ExecuteBox.AutoIndentCharsPatterns = "\r\n^\\s*[\\w\\.]+(\\s\\w+)?\\s*(?<range>=)\\s*(?<range>.+)\r\n";
-            this.ExecuteBox.AutoScrollMinSize = new System.Drawing.Size(0, 126);
-            this.ExecuteBox.BackBrush = null;
-            this.ExecuteBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(36)))), ((int)(((byte)(36)))));
-            this.ExecuteBox.BracketsHighlightStrategy = FastColoredTextBoxNS.BracketsHighlightStrategy.Strategy2;
-            this.ExecuteBox.CaretColor = System.Drawing.Color.White;
-            this.ExecuteBox.CharHeight = 14;
-            this.ExecuteBox.CharWidth = 8;
-            this.ExecuteBox.CommentPrefix = "--";
-            this.ExecuteBox.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.ExecuteBox.DisabledColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-            this.ExecuteBox.ForeColor = System.Drawing.Color.WhiteSmoke;
-            this.ExecuteBox.IndentBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(36)))), ((int)(((byte)(36)))));
-            this.ExecuteBox.IsReplaceMode = false;
-            this.ExecuteBox.Language = FastColoredTextBoxNS.Language.Lua;
-            this.ExecuteBox.LeftBracket = '(';
-            this.ExecuteBox.LeftBracket2 = '{';
-            this.ExecuteBox.LineNumberColor = System.Drawing.Color.White;
-            this.ExecuteBox.Location = new System.Drawing.Point(5, 60);
-            this.ExecuteBox.Name = "ExecuteBox";
-            this.ExecuteBox.Paddings = new System.Windows.Forms.Padding(0);
-            this.ExecuteBox.RightBracket = ')';
-            this.ExecuteBox.RightBracket2 = '}';
-            this.ExecuteBox.SelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(255)))));
-            this.ExecuteBox.ServiceColors = ((FastColoredTextBoxNS.ServiceColors)(resources.GetObject("ExecuteBox.ServiceColors")));
-            this.ExecuteBox.ServiceLinesColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(36)))), ((int)(((byte)(36)))));
-            this.ExecuteBox.Size = new System.Drawing.Size(555, 251);
-            this.ExecuteBox.TabIndex = 34;
-            this.ExecuteBox.Text = "--[[\r\n\r\nMade By Payson Holmes\r\n\r\nOpen source krnl reband. get fucked fucking krnl" +
-    " ass retards kys\r\n\r\ndsc.gg/subzer0fn\r\n\r\n--]]";
-            this.ExecuteBox.TextAreaBorderColor = System.Drawing.Color.Transparent;
-            this.ExecuteBox.WordWrap = true;
-            this.ExecuteBox.Zoom = 100;
-            // 
             // menuStrip2
             // 
             this.menuStrip2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -231,10 +185,11 @@ namespace Sexploit_Y
             this.fileToolStripMenuItem1,
             this.creditsToolStripMenuItem,
             this.creditsToolStripMenuItem1,
+            this.toolStripMenuItem1,
             this.othersToolStripMenuItem1});
             this.menuStrip2.Location = new System.Drawing.Point(0, 32);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(270, 24);
+            this.menuStrip2.Size = new System.Drawing.Size(309, 24);
             this.menuStrip2.TabIndex = 35;
             this.menuStrip2.Text = "menuStrip2";
             this.menuStrip2.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuStrip2_ItemClicked);
@@ -276,8 +231,8 @@ namespace Sexploit_Y
             this.creditsToolStripMenuItem1.AccessibleName = "scripthubtoolStripMenuItem1";
             this.creditsToolStripMenuItem1.ForeColor = System.Drawing.Color.WhiteSmoke;
             this.creditsToolStripMenuItem1.Name = "creditsToolStripMenuItem1";
-            this.creditsToolStripMenuItem1.Size = new System.Drawing.Size(75, 20);
-            this.creditsToolStripMenuItem1.Text = "Script Hub";
+            this.creditsToolStripMenuItem1.Size = new System.Drawing.Size(55, 20);
+            this.creditsToolStripMenuItem1.Text = "Games";
             this.creditsToolStripMenuItem1.Click += new System.EventHandler(this.creditsToolStripMenuItem1_Click);
             // 
             // othersToolStripMenuItem1
@@ -530,12 +485,31 @@ namespace Sexploit_Y
             this.OptionsBtn.TextFont = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.OptionsBtn.Click += new System.EventHandler(this.OptionsBtn_Click);
             // 
+            // editor
+            // 
+            this.editor.AllowExternalDrop = true;
+            this.editor.CreationProperties = null;
+            this.editor.DefaultBackgroundColor = System.Drawing.Color.White;
+            this.editor.Location = new System.Drawing.Point(5, 60);
+            this.editor.Name = "editor";
+            this.editor.Size = new System.Drawing.Size(555, 251);
+            this.editor.TabIndex = 42;
+            this.editor.ZoomFactor = 1D;
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(79, 20);
+            this.toolStripMenuItem1.Text = "Hot-Scripts";
+            // 
             // krnlss
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(18)))), ((int)(((byte)(18)))));
             this.ClientSize = new System.Drawing.Size(679, 345);
+            this.Controls.Add(this.editor);
             this.Controls.Add(this.OptionsBtn);
             this.Controls.Add(this.Executebtn);
             this.Controls.Add(this.Clearbtn);
@@ -543,7 +517,6 @@ namespace Sexploit_Y
             this.Controls.Add(this.Savebtn);
             this.Controls.Add(this.Injectbtn);
             this.Controls.Add(this.menuStrip2);
-            this.Controls.Add(this.ExecuteBox);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.listbox1);
@@ -557,9 +530,9 @@ namespace Sexploit_Y
             this.Load += new System.EventHandler(this.krnlss_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.ExecuteBox)).EndInit();
             this.menuStrip2.ResumeLayout(false);
             this.menuStrip2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.editor)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -574,7 +547,6 @@ namespace Sexploit_Y
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TreeView listbox1;
-        private FastColoredTextBoxNS.FastColoredTextBox ExecuteBox;
         private System.Windows.Forms.MenuStrip menuStrip2;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem injectToolStripMenuItem1;
@@ -593,5 +565,7 @@ namespace Sexploit_Y
         private System.Windows.Forms.ToolStripMenuItem joinDiscordToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem gitHubToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem websiteToolStripMenuItem;
+        private Microsoft.Web.WebView2.WinForms.WebView2 editor;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
     }
 }

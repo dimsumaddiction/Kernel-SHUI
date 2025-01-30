@@ -11,21 +11,41 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using sxlib;
 using sxlib.Specialized;
-using FluxAPI;
+using Newtonsoft;
 using FastColoredTextBoxNS;
+using SirHurtAPI;
+using Newtonsoft.Json;
 
 namespace Sexploit_Y
 {
     public partial class krnlss : Form
     {
-        public bool Attached;
-        public bool Loaded;
-        private protected readonly Flux module = new Flux();
         public krnlss()
         {
             InitializeComponent();
 
+            InitializeAsync();
+
+            if (!SirHurtAPI.SirHurtAPI.BoostrapSirHurt())
+            {
+                MessageBox.Show("Failed to boostrap SirHurt API Please Check if SirHurt is Updated.");
+                Environment.Exit(0);
+            }
         }
+
+        private async void InitializeAsync()
+        {
+            try
+            {
+                await editor.EnsureCoreWebView2Async(null);
+                editor.CoreWebView2.Navigate(new Uri($"file:///{Directory.GetCurrentDirectory()}/Editor/index.html").ToString());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error initializing WebView2: {ex.Message}", "Initialization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
 
         Timer t1 = new Timer();
 
@@ -75,27 +95,69 @@ namespace Sexploit_Y
 
         private void Injectbtn_Click(object sender, EventArgs e)
         {
+            SirHurtAPI.SirHurtAPI.LaunchExploit();
+        }
 
+
+        private async void SaveFile()
+        {
+            try
+            {
+                SaveFileDialog saveFileDialog1 = new SaveFileDialog
+                {
+                    Filter = "Lua Files (*.lua)|*.lua|Text Files (*.txt)|*.txt",
+                    DefaultExt = "lua",
+                    Title = "Save Lua or Text File"
+                };
+
+                if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+                {
+                    // Ensure the method is awaited
+                    string textToSave = await editor.CoreWebView2.ExecuteScriptAsync("GetText();");
+
+                    // WebView2's ExecuteScriptAsync returns a JSON string, so deserialize it
+                    string rawText = JsonConvert.DeserializeObject<string>(textToSave);
+
+                    File.WriteAllText(saveFileDialog1.FileName, rawText);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error saving file: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void Savebtn_Click(object sender, EventArgs e)
         {
-            
+            SaveFile();
         }
 
         private void Openbtn_Click(object sender, EventArgs e)
         {
-            
+            OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Filter = "Txt Files (*.txt)|*.txt|Lua Files (*.lua)|*.lua|All Files (*.*)|*.*";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                string script = File.ReadAllText(dialog.FileName);
+                editor.CoreWebView2.ExecuteScriptAsync($"editor.setValue(`{script}`)");
+            }
         }
 
         private void Clearbtn_Click(object sender, EventArgs e)
         {
-            
+            editor.ExecuteScriptAsync($"SetText(``);");
         }
 
+        private async void Execute(object sender, EventArgs e)
+        {
+            string scriptToExecute = await editor.ExecuteScriptAsync("GetText();");
+            string rawScript = JsonConvert.DeserializeObject<string>(scriptToExecute);
+            SirHurtAPI.SirHurtAPI.Execute(rawScript, false);
+        }
         private void Executebtn_Click(object sender, EventArgs e)
         {
-            
+            Execute(sender, e);
         }
 
         private void listbox1_SelectedIndexChanged(object sender, TreeViewEventArgs e)
@@ -104,12 +166,12 @@ namespace Sexploit_Y
 
         private void button1_Click(object sender, EventArgs e)
         {
-            
+            this.Close();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void killRobloxToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -140,7 +202,7 @@ namespace Sexploit_Y
 
         private void OptionsBtn_Click(object sender, EventArgs e)
         {
-
+            MessageBox.Show("Coming Soon!");
         }
 
         private void joinDiscordToolStripMenuItem_Click(object sender, EventArgs e)
